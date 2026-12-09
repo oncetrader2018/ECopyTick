@@ -1,0 +1,27 @@
+ECopyAPI 提供web界面
+
+
+Master EA 需要申请通道topic，要在后台即生成一个发布消息的topic，将topic填入Master EA，即可将信号归类到topic进行管理
+
+
+
+
+
+
+
+---
+EA 配置
+master-4af62ad7
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtYXN0ZXItNGFmNjJhZDciLCJyb2xlIjoibWFzdGVyIiwiZXhwIjoxNzkzMDA0Mjc3LCJpYXQiOjE3OTE3OTQ2Nzd9.Sm7ejUynvpOFFwz1G-Kb-ulj9nCW_YY7ClUgDBFJiqw
+
+
+
+
+执行端：即通过发布端设置的距离点数设置sl与tp
+- 如果发布端是实时开仓，则执行端收到后立即市价开单，随后的SL和TP按照发布端对应的点数计算后，设置sl与tp
+- 如果挂单，则按对应价格挂单，对应的SL和TP按照发布端对应的点数计算后，设置sl与tp
+
+
+
+
+

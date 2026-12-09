@@ -1,0 +1,14 @@
+# 编译产物
+/ecopytick
+/ecopytick.exe
+ecopytick_state.json
+
+# 本地配置（含密钥，勿提交）
+config.yaml
+*.local.yaml
+
+# 依赖缓存
+/vendor/
+
+# 操作系统
+.DS_Store

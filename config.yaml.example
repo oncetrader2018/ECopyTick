@@ -1,0 +1,70 @@
+# =============================================================
+# ECopyAPI 配置示例
+# -------------------------------------------------------------
+# 1) 所有字段均可被同名环境变量 ECOPY_* 覆盖（见每项右侧或 README）。
+#    优先级：命令行参数(-config) > 环境变量 > 本文件 > 代码内置默认值。
+# 2) 未指定 -config 时，程序使用 config.Default() 内置默认值
+#    （其中 Postgres DSN 等会读取对应的 ECOPY_* 环境变量，否则用内置样例值）。
+# 3) Web 控制台由本服务直接托管（构建前端后内嵌），无需额外 Web 服务器。
+# =============================================================
+
+server:
+  # HTTP 监听地址（内置 Web 控制台与 API 同端口）。留空则默认 :8088
+  http_addr: ":8088"          # 覆盖环境变量：ECOPY_HTTP_ADDR
+  # HTTPS 监听地址（启用需同时配置 cert_file / key_file）。留空表示不启用
+  https_addr: ":8443"         # 覆盖环境变量：ECOPY_HTTPS_ADDR
+  # TLS 证书/私钥路径（PEM）。两者都填时自动启用 HTTPS
+  cert_file: ""               # 覆盖环境变量：ECOPY_CERT
+  key_file: ""                # 覆盖环境变量：ECOPY_KEY
+
+auth:
+  # JWT 签名密钥（生产环境必须修改，否则可伪造 Token）
+  jwt_secret: "juhto2-mipfek-nIhjit"   # 覆盖环境变量：ECOPY_JWT_SECRET
+  # Token 有效期（分钟）。默认 20160（14 天）
+  token_ttl_minutes: 20160    # 覆盖环境变量：ECOPY_TOKEN_TTL
+  # 管理员登录凭证（通过 /api/v1/auth/token 换取 Admin Token）。
+  # 建议生产环境修改 admin_api_key / admin_api_secret。
+  admin_api_key: "admin"             # 覆盖环境变量：ECOPY_ADMIN_KEY
+  admin_api_secret: "admin123456@"   # 覆盖环境变量：ECOPY_ADMIN_SECRET admin_secret
+
+store:
+  # 存储后端：memory | redis | postgres
+  #   memory  ：零依赖，数据存内存 + 定时快照到 snapshot_file（重启可恢复）
+  #   redis   ：Redis Streams 做实时通道 + 持久化（适合生产/多实例）
+  #   postgres：PostgreSQL 持久化 + 审计（关系型，便于报表/查询）
+  backend: "postgres"          # 覆盖环境变量：ECOPY_STORE（改 postgres 后写入 PostgreSQL）
+  # memory 后端的快照文件路径（空字符串表示不落盘）
+  snapshot_file: "ecopytick_state.json"   # 覆盖环境变量：ECOPY_SNAPSHOT
+  # Redis 连接（backend=redis 时生效）
+  redis_addr: "localhost:6379" # 覆盖环境变量：ECOPY_REDIS_ADDR
+  redis_password: ""           # 覆盖环境变量：ECOPY_REDIS_PASS
+  redis_db: 0                  # 覆盖环境变量：ECOPY_REDIS_DB
+  # PostgreSQL 连接串（backend=postgres 时生效）
+  # 格式：postgres://<user>:<pass>@<host>:<port>/<db>?sslmode=disable
+  # 库不存在时程序会自动创建（无需手工建库）。
+  postgres_dsn: "postgres://40734db6e9:ef066d4625@114.67.222.57:5432/ecopytick?sslmode=disable"  # 覆盖环境变量：ECOPY_PG_DSN
+
+metrics:
+  # 是否启用 Prometheus 指标端点
+  enabled: true                # 覆盖环境变量：ECOPY_METRICS
+  # 指标路径（注意与 API 前缀区分）
+  path: "/metrics"             # 覆盖环境变量：ECOPY_METRICS_PATH
+
+ui:
+  # 是否启用内嵌 Web 控制台（需先构建 web/ 前端，产物在 internal/ui/dist）
+  # 关闭后仅提供 API，根路径返回 404。
+  enabled: true                # 覆盖环境变量：ECOPY_UI_ENABLED
+
+seed:
+  # 启动时的种子账号（仅当存储为空时写入，便于快速体验）。
+  # 生产环境可保留或清空。api_key/api_secret 用于换取对应角色 Token。
+  masters:
+    - id: "account_A"
+      name: "Demo Master A"
+      api_key: "mk_demo"
+      api_secret: "mk_secret"
+  slaves:
+    - id: "account_B"
+      name: "Demo Slave B"
+      api_key: "sk_demo"
+      api_secret: "sk_secret"
